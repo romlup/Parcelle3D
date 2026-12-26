@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local exports, caches and runtime state
+.cache/
+exports/*
+!exports/.gitkeep
+*.log
+
+# Frontend dependencies and generated build directories
+frontend/node_modules/
+frontend/dist/
+
+# Local secrets / environment overrides
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependency symlink used only in this workspace
+/frontend/node_modules

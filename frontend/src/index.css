@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: #101318;
+    color: #edf0f4;
+  }
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Range slider architectural fin */
+input[type='range'].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #28303d;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #edf0f4;
+  border: 2px solid #101318;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+input[type='range'].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #fb923c;
+}
+
+input[type='range'].studio-slider.slider-teal::-webkit-slider-thumb:hover {
+  background: #2dd4bf;
+}
+
+input[type='range'].studio-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #edf0f4;
+  border: 2px solid #101318;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+/* Scrollbar discrète */
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: #28303d;
+  border-radius: 999px;
+}
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3b4658;
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  background: #0e1116 !important;
+  font-family: var(--font-sans) !important;
+  cursor: crosshair !important;
+}
+.leaflet-dragging .leaflet-container,
+.leaflet-grabbing {
+  cursor: grabbing !important;
+}
+.leaflet-control-attribution {
+  background: rgba(16, 19, 24, 0.72) !important;
+  color: #8c96a6 !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+  border-top-left-radius: 4px;
+}
+.leaflet-control-attribution a {
+  color: #aeb8c7 !important;
+}
+.leaflet-tooltip.parcel-tip {
+  background: rgba(16, 19, 24, 0.92);
+  border: 1px solid #303949;
+  color: #edf0f4;
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.leaflet-tooltip.parcel-tip::before {
+  display: none;
+}

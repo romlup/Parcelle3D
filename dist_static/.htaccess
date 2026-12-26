@@ -1,0 +1,63 @@
+# Parcelle3D v2 — Configuration Apache pour o2switch (hébergement statique)
+# Toutes les directives sont protégées par <IfModule> pour éviter toute erreur 500.
+
+DirectoryIndex index.html
+Options -Indexes
+
+# Type MIME explicite pour les modules ES et le Web Worker
+<IfModule mod_mime.c>
+    AddType application/javascript .js .mjs
+    AddType text/css .css
+    AddType image/svg+xml .svg
+    AddType application/json .json
+</IfModule>
+
+# Compression Gzip / Deflate (réduit ~1,7 Mo à ~520 Ko au chargement)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Mise en cache navigateur :
+# - index.html : toujours vérifié (pour recevoir immédiatement les mises à jour)
+# - assets/*   : empreinte dans le nom -> cache long 1 an (immuable)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    <FilesMatch "^index\.html$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+    <FilesMatch "\.(js|mjs|css)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+# ----------------------------------------------------------------------------
+# OPTION 1 : Forcer le HTTPS (recommandé — décommentez les 5 lignes ci-dessous
+# après avoir activé Let's Encrypt dans cPanel)
+# ----------------------------------------------------------------------------
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTPS} !=on
+#     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# ----------------------------------------------------------------------------
+# OPTION 2 : Protéger l'accès par mot de passe (privé / agence)
+# Le plus simple sur o2switch : cPanel -> « Confidentialité des répertoires ».
+# Ou manuellement, créez un fichier .htpasswd (hors public_html) puis
+# décommentez les 4 lignes ci-dessous en adaptant VOTRE_LOGIN_CPANEL :
+# ----------------------------------------------------------------------------
+# AuthType Basic
+# AuthName "Parcelle3D - Acces restreint"
+# AuthUserFile /home/VOTRE_LOGIN_CPANEL/.htpasswd_parcelle3d
+# Require valid-user

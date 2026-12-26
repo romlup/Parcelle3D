@@ -1,0 +1,85 @@
+====================================================================
+PARCELLE 3D v2 — FRANCE + DOM-TOM + FRONTIÈRES (+50 KM) — O2SWITCH
+====================================================================
+
+Cette archive contient l'édition indépendante « France + DOM-TOM +
+Massifs frontaliers (périmètre élargi +50 km) » (100 % navigateur)
+de Parcelle 3D :
+  - index.html
+  - assets/          (interface React + Three.js + moteur 3D Web Worker)
+  - .htaccess        (compression Gzip, cache, types MIME, anti-cache index.html)
+  - LISEZ_MOI_o2switch.txt (ce guide — vous pouvez le supprimer du serveur)
+
+Elle utilise un stockage navigateur séparé (IndexedDB
+`parcelle3d_frontieres_v2`) et peut donc cohabiter sans aucun conflit
+avec la version Métropole et la version France + DOM-TOM sur le même
+nom de domaine (ex. dans un dossier `/parcelle3d-frontieres/`).
+
+Aucun Python, aucune base de données, aucun Node.js et aucune clé API
+ne sont nécessaires : le serveur o2switch envoie les fichiers statiques
+et tous les flux cartographiques et calculs 3D s'exécutent directement
+dans le navigateur du visiteur.
+
+--------------------------------------------------------------------
+1. TERRITOIRES COUVERTS & PÉRIMÈTRE FRONTALIER (+50 KM)
+--------------------------------------------------------------------
+Un sélecteur de territoire est accessible dans le panneau gauche :
+
+  • Métropole & Corse   : EPSG:2154 (Lambert-93) · LiDAR HD 50 cm
+    (continuité relief + imagerie automatique dès que le contexte
+    1–20 km franchit une frontière terrestre)
+  • Massifs frontaliers : EPSG:2154 (Lambert-93) · Zone libre*
+    Périmètre élargi de +50 km : [40,5°–52,1° N, -6,6°–11,4° E]
+    (Suisse, Italie jusqu'à Bolzano, Espagne jusqu'à Bilbao/Tarragone,
+    Andorre, Allemagne, Belgique, Luxembourg, Pays-Bas sud, Autriche
+    ouest / Innsbruck — raccourcis Courmayeur, Verbier, Zermatt,
+    Morgins, Andorre, Baqueira, St-Moritz, Bolzano, Feldberg, Bouillon
+    + recherche internationale Photon)
+  • La Réunion (974)    : EPSG:2975 · LiDAR HD
+  • Guadeloupe (971)    : EPSG:5490 · LiDAR HD
+  • Martinique (972)    : EPSG:5490 · RGE ALTI 1 m
+  • Guyane (973)        : EPSG:2972 · RGE ALTI 1 m (+50 km BR/SR :
+    [1,45°–6,55° N, -55,30° à -50,90° W], continuité + recherche Photon)
+  • Mayotte (976)       : EPSG:4471 · RGE ALTI 1 m
+  • Saint-Martin (978)  : EPSG:5490 · RGE ALTI 1 m
+  • Saint-Barthélemy    : EPSG:5490 · RGE ALTI 1 m
+  • St-Pierre-et-Miq.   : EPSG:4467 · Zone libre*
+
+  * Le cadastre IGN et les bâtiments BD TOPO® restent limités au côté
+    français (et hors Saint-Pierre-et-Miquelon pour le cadastre).
+
+--------------------------------------------------------------------
+2. SOURCES TRANSFRONTALIÈRES & LICENCES
+--------------------------------------------------------------------
+- Relief hors IGN : Mapterhorn Terrain (données ouvertes agrégées,
+  jusqu'à ~0,5–2 m en Suisse/Espagne/Allemagne, ~2–3 m Italie), repli
+  AWS Terrain Tiles. Recalage vertical médian + fondu sur 10 px avec
+  IGN ; bathymétrie marine neutralisée.
+- Imagerie hors France :
+  • Par défaut (100 % open-data, usage commercial libre) :
+    Mapterhorn Imagery (haute résolution en Suisse via swisstopo),
+    IGN España PNOA (25 cm nord Espagne élargi +50 km), IGN SPOT
+    2025/2024 (1,5 m bande proche frontière).
+  • Option activable « Imagerie frontalière HD (Esri) » :
+    Esri World Imagery (~0,5–1 m partout dans le monde). Soumis aux
+    CGU Esri (usage commercial non garanti).
+- Crédits à mentionner en cas de publication (rappelés dans chaque ZIP) :
+  © IGN — Géoplateforme (Licence Ouverte 2.0)
+  © Mapterhorn (https://mapterhorn.com/attribution)
+  © IGN España — PNOA (CC BY 4.0)
+  © Esri, Maxar, Earthstar Geographics (si l'option Esri est cochée)
+
+--------------------------------------------------------------------
+3. DÉPLOIEMENT VIA CPANEL (2 MINUTES)
+--------------------------------------------------------------------
+  • Sous-dossier : https://votredomaine.fr/parcelle3d-frontieres/
+  • Sous-domaine : https://frontieres.votredomaine.fr/
+
+1. cPanel -> « Gestionnaire de fichiers » -> Paramètres -> cochez
+   « Afficher les fichiers masqués (dotfiles) ».
+2. Ouvrez le dossier cible (ex. `public_html/parcelle3d-frontieres`).
+   En cas de mise à jour, supprimez d'abord l'ancien `index.html` et
+   l'ancien dossier `assets/`.
+3. Chargez `Parcelle3D_France_DOMTOM_Frontieres_o2switch.zip`.
+4. Clic droit -> « Extract » (Extraire) dans le dossier courant.
+5. Supprimez le ZIP et faites un rechargement forcé (Ctrl+F5).
