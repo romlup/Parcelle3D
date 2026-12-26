@@ -70,3 +70,34 @@ chmod +x lancer_parcelle3d.sh
   - **Géocodage étranger** : Photon (OpenStreetMap).
 
 > **Attribution (obligatoire en cas de publication)** : *© IGN — Géoplateforme (Licence Ouverte 2.0) · © Mapterhorn (mapterhorn.com/attribution) · © IGN España PNOA (CC BY 4.0) · © Esri (si l'option Esri est activée).*
+
+---
+
+## Version hébergeable (sans serveur Python)
+
+Le dossier **`dist_static/`** contient le build web autonome à déposer sur un hébergement Apache (o2switch/cPanel, par exemple). Il fonctionne côté navigateur, sans Python ni base de données. Les éditions locale et hébergeable partagent les mêmes sources React et les trois sections repliables du panneau gauche.
+
+**Version en ligne : [https://parcelle3d.wemakedragons.fr/](https://parcelle3d.wemakedragons.fr/)**
+
+### Déployer en FTP/SFTP
+
+1. Installez un client FTP tel que **FileZilla Client** sur l’ordinateur.
+2. Récupérez les paramètres FTP/SFTP auprès de votre hébergeur (hôte, identifiant, mot de passe et port). **Ne mettez jamais ces identifiants dans le dépôt GitHub.**
+3. Connectez-vous au serveur et ouvrez le dossier web du domaine (souvent `public_html/`, `www/` ou le dossier racine indiqué par l’hébergeur). Pour installer dans un sous-dossier, créez par exemple `public_html/parcelle3d/`.
+4. Sur l’ordinateur, ouvrez le dossier `dist_static/` du projet.
+5. Téléversez **le contenu de `dist_static/`** — `index.html`, `assets/`, `.htaccess` et `LISEZ_MOI_o2switch.txt` — dans le dossier web distant. Ne téléversez pas le dossier `dist_static` lui-même si vous voulez que l’application s’ouvre à la racine du domaine.
+6. Quand l’envoi est terminé, ouvrez le domaine dans un navigateur. Pour mettre à jour le site, remplacez les anciens fichiers et le dossier `assets/`, puis rechargez la page sans cache.
+
+Avec cPanel, vous pouvez aussi utiliser **Gestionnaire de fichiers** pour téléverser une archive et l’extraire dans le dossier web cible. Affichez les fichiers cachés pour conserver `.htaccess`.
+
+Pour régénérer le build après modification du frontend :
+
+```bash
+cd frontend
+npm ci
+npm run build:static
+```
+
+La sortie est écrite dans `dist_static/`. Après cette commande, recopiez dans ce dossier `.htaccess` et `LISEZ_MOI_o2switch.txt` s’ils ont été supprimés par le build. Le guide complet d’installation, de couverture et d’attribution est dans `dist_static/LISEZ_MOI_o2switch.txt`.
+
+> Conservez les crédits des sources cartographiques lors de la publication ; voir « Architecture & sources IGN » ci-dessus et le guide de déploiement.
