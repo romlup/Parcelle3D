@@ -155,8 +155,7 @@ export function Sidebar({
   const [results, setResults] = useState<SearchResult[]>([]);
   const [searching, setSearching] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [advancedOpen, setAdvancedOpen] = useState(false);
-  const [collapsedParts, setCollapsedParts] = useState<boolean[]>([false, false, false]);
+  const [openPanel, setOpenPanel] = useState(0);
   const searchBoxRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -311,25 +310,19 @@ export function Sidebar({
         )}
       </div>
 
-      {/* Corps défilant */}
-      <div className="studio-scroll flex-1 space-y-3.5 overflow-y-auto px-4 py-3.5">
-                <div className="grid grid-cols-3 gap-1 rounded-lg border border-[#252d39] bg-[#10141a] p-1">
-          {['Emprise', 'Terrain', 'Bâtiments'].map((label, i) => (
-            <button key={label} type="button" aria-expanded={!collapsedParts[i]}
-              onClick={() => setCollapsedParts((parts) => parts.map((v, n) => n === i ? !v : v))}
-              className={`rounded-md px-2 py-1.5 text-[10px] font-medium transition ${collapsedParts[i] ? 'text-[#929daf] hover:bg-[#202733] hover:text-white' : 'bg-[#252d3b] text-white'}`}>
-              {collapsedParts[i] ? '+ ' : '− '}{label}
-            </button>
-          ))}
-        </div>
-{!collapsedParts[0] && (
-          <>
-{/* 1. Emprise / Parcelle */}
-        <section className="space-y-2.5">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-[11px] font-semibold tracking-wider text-[#8e99ab] uppercase">
-              1. Emprise projet
-            </h2>
+      {/* Corps défilant : accordéons empilés, seule la sélection est ouverte */}
+      <div className="studio-scroll flex-1 space-y-2 overflow-y-auto px-3 py-3">
+        <section className="overflow-hidden rounded-xl border border-[#252d39] bg-[#10141a]">
+          <button type="button" aria-expanded={openPanel === 0} aria-controls={`sidebar-panel-${ 0 }`}
+            onClick={() => setOpenPanel((current) => current === 0 ? -1 : 0)}
+            className={`flex w-full items-center justify-between gap-3 px-3 py-3 text-left text-[11px] font-semibold tracking-wide transition hover:bg-[#171d27] ${openPanel === 0 ? 'text-white' : 'text-[#b7c0ce]'}`}>
+            <span className="flex items-center gap-2"><MapPin className="h-4 w-4" /><span>1. Sélectionner une parcelle</span></span>
+            {openPanel === 0 ? <ChevronDown className="h-4 w-4 shrink-0 text-[#2dd4bf]" /> : <ChevronRight className="h-4 w-4 shrink-0 text-[#838fa1]" />}
+          </button>
+          {openPanel === 0 && (
+            <div id={`sidebar-panel-${ 0 }`} className="border-t border-[#252d39] p-3">
+              <div className="space-y-3">
+<div className="flex items-center justify-between gap-2">
             <div className="flex rounded-md border border-[#28303e] bg-[#0f1319] p-0.5 text-[10px]">
               <button
                 type="button"
@@ -577,15 +570,21 @@ export function Sidebar({
               </div>
             </div>
           )}
+              </div>
+            </div>
+          )}
         </section>
-          </>
-        )}
-
-        {!collapsedParts[1] && (
-          <>
-{/* 2. Double zone terrain */}
-        <section className="space-y-2.5 border-t border-[#202733] pt-3">
-          <div className="flex items-center justify-between">
+        <section className="overflow-hidden rounded-xl border border-[#252d39] bg-[#10141a]">
+          <button type="button" aria-expanded={openPanel === 1} aria-controls={`sidebar-panel-${ 1 }`}
+            onClick={() => setOpenPanel((current) => current === 1 ? -1 : 1)}
+            className={`flex w-full items-center justify-between gap-3 px-3 py-3 text-left text-[11px] font-semibold tracking-wide transition hover:bg-[#171d27] ${openPanel === 1 ? 'text-white' : 'text-[#b7c0ce]'}`}>
+            <span className="flex items-center gap-2"><Mountain className="h-4 w-4" /><span>2. Ajouter du contexte</span></span>
+            {openPanel === 1 ? <ChevronDown className="h-4 w-4 shrink-0 text-[#2dd4bf]" /> : <ChevronRight className="h-4 w-4 shrink-0 text-[#838fa1]" />}
+          </button>
+          {openPanel === 1 && (
+            <div id={`sidebar-panel-${ 1 }`} className="border-t border-[#252d39] p-3">
+              <div className="space-y-2.5">
+<div className="flex items-center justify-between">
             <h2 className="text-[11px] font-semibold tracking-wider text-[#8e99ab] uppercase">
               2. Double zone terrain
             </h2>
@@ -788,20 +787,21 @@ export function Sidebar({
               </p>
             </div>
           )}
+              </div>
+            </div>
+          )}
         </section>
-          </>
-        )}
-
-        {!collapsedParts[2] && (
-          <>
-{/* 3. Bâtiments & végétation */}
-        <section className="space-y-2.5 border-t border-[#202733] pt-3">
-          <h2 className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#8e99ab] uppercase">
-            <Building2 className="h-3.5 w-3.5 text-[#8e99ab]" />
-            3. Bâtiments & végétation
-          </h2>
-
-          <div className="grid grid-cols-3 gap-1 rounded-lg border border-[#262e3c] bg-[#10141a] p-1 text-[11px]">
+        <section className="overflow-hidden rounded-xl border border-[#252d39] bg-[#10141a]">
+          <button type="button" aria-expanded={openPanel === 2} aria-controls={`sidebar-panel-${ 2 }`}
+            onClick={() => setOpenPanel((current) => current === 2 ? -1 : 2)}
+            className={`flex w-full items-center justify-between gap-3 px-3 py-3 text-left text-[11px] font-semibold tracking-wide transition hover:bg-[#171d27] ${openPanel === 2 ? 'text-white' : 'text-[#b7c0ce]'}`}>
+            <span className="flex items-center gap-2"><Building2 className="h-4 w-4" /><span>3. Bâtiments et végétation</span></span>
+            {openPanel === 2 ? <ChevronDown className="h-4 w-4 shrink-0 text-[#2dd4bf]" /> : <ChevronRight className="h-4 w-4 shrink-0 text-[#838fa1]" />}
+          </button>
+          {openPanel === 2 && (
+            <div id={`sidebar-panel-${ 2 }`} className="border-t border-[#252d39] p-3">
+              <div className="space-y-2.5">
+<div className="grid grid-cols-3 gap-1 rounded-lg border border-[#262e3c] bg-[#10141a] p-1 text-[11px]">
             {(
               [
                 ['lod2', 'Toits LiDAR'],
@@ -929,23 +929,21 @@ export function Sidebar({
               className="h-3.5 w-3.5 rounded accent-[#f97316]"
             />
           </label>
+              </div>
+            </div>
+          )}
         </section>
-          </>
-        )}
-
-        {/* 4. Options avancées & cache */}
-        <section className="border-t border-[#202733] pt-3">
-          <button
-            type="button"
-            onClick={() => setAdvancedOpen((v) => !v)}
-            className="flex w-full items-center justify-between text-[11px] font-semibold tracking-wider text-[#8e99ab] uppercase transition hover:text-white"
-          >
-            <span>Options avancées & cache</span>
-            {advancedOpen ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
+        <section className="overflow-hidden rounded-xl border border-[#252d39] bg-[#10141a]">
+          <button type="button" aria-expanded={openPanel === 3} aria-controls={`sidebar-panel-${ 3 }`}
+            onClick={() => setOpenPanel((current) => current === 3 ? -1 : 3)}
+            className={`flex w-full items-center justify-between gap-3 px-3 py-3 text-left text-[11px] font-semibold tracking-wide transition hover:bg-[#171d27] ${openPanel === 3 ? 'text-white' : 'text-[#b7c0ce]'}`}>
+            <span className="flex items-center gap-2"><Archive className="h-4 w-4" /><span>4. Options avancées & cache</span></span>
+            {openPanel === 3 ? <ChevronDown className="h-4 w-4 shrink-0 text-[#2dd4bf]" /> : <ChevronRight className="h-4 w-4 shrink-0 text-[#838fa1]" />}
           </button>
-
-          {advancedOpen && (
-            <div className="mt-3 space-y-3 text-[11px]">
+          {openPanel === 3 && (
+            <div id={`sidebar-panel-${ 3 }`} className="border-t border-[#252d39] p-3">
+              <div className="space-y-3">
+<div className="mt-3 space-y-3 text-[11px]">
               <div className="space-y-1.5">
                 <div className="flex justify-between">
                   <span className="text-[#b4becd]">Exagération du relief</span>
@@ -1036,11 +1034,13 @@ export function Sidebar({
                 </div>
               )}
             </div>
+              </div>
+            </div>
           )}
         </section>
       </div>
 
-      {/* Pied fixe */}
+            {/* Pied fixe */}
       <div className="space-y-2.5 border-t border-[#222936] bg-[#10141a] p-4">
         {job?.status === 'running' && (
           <div className="space-y-1.5">
